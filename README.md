@@ -1,37 +1,62 @@
 # TDA Echo
 
-TDA Echo, İngilizce metinleri dinleyerek takip etme ve telaffuz pratiği yapma amacıyla hazırlanmış tek sayfalı bir web uygulamasıdır. Depoda `index.html`, `TDA_Logo.png` ve Apache License 2.0 dosyası bulunur.
+İngilizceyi dinle, sonra sen söyle. TDA Echo, Türkçe konuşanlar için hazırlanmış, hesap gerektirmeyen bir telaffuz pratiği web uygulamasıdır: https://echo.tdasistan.com.tr
 
 ## Özellikler
 
-- Günlük konuşma, seyahat ve akademik gibi hazır örnek kategorilerinden paragraf seçme veya kendi İngilizce metnini girme.
-- En fazla 500 karakterlik metinle çalışma.
-- Tarayıcının yerleşik konuşma senteziyle metni dinleme; hızı 0,65×–1,25× aralığında ayarlama, durdurma ve baştan başlatma.
-- Ses ilerlerken sözcükleri karaoke tarzında vurgulama. Tarayıcı ayrıntılı kelime zamanlaması sağlamazsa vurgulama tüm cümle düzeyine düşebilir.
-- Metnin Türkçe çevirisini isteme.
-- Ses seçici: tarayıcıdaki İngilizce sesler arasından seçim; tercih hatırlanır.
-- Herhangi bir kelimeye dokunarak tek başına dinleme ve (varsa) fonetik yazılışını görme.
-- “Speak and check”: metni sesli oku; tarayıcının konuşma tanıması kelime kelime karşılaştırılır, kaçırılan kelimeler kırmızı işaretlenir.
-- Türkçe konuşanlar için “Sound drills” kategorisi (TH, V/W, kısa I / uzun EE).
-- Günlük seri, bugünkü pratik sayısı ve en iyi skor (yalnızca cihazda, localStorage).
-- Açık/koyu tema (sayfa yüklenirken yanıp sönmeden); Ctrl/Cmd + Enter ile dinleme.
+- **Cümle cümle** veya **tüm metin** pratiği; kelime (tarayıcı desteklemiyorsa cümle) vurgulaması.
+- **Yankı modu:** her cümleden sonra tekrar etmen için bekler. İstersen tek cümleyi döngüye al.
+- **Söyle:** okuduğunu konuşma tanımayla karşılaştırır; kaçan kelimeleri işaretler ve Türkçe telaffuz ipucu verir.
+- **Diyalog:** kafe, havalimanı, otel, iş görüşmesi ve eczane sahneleri. Uygulama karşı rolü okur, sen kendi repliğini söylersin; istersen repliğini gizleyip Türkçesinden İngilizcesini kurarsın.
+- **Bugünün çalışması:** dört kısa görevden oluşan günlük plan.
+- Kulak testinde **sen söyle:** tarayıcı kelimeyi mi, benzerini mi duydu gösterir.
+- **Dikte:** cümleyi dinle, yaz, kelime kelime kontrol et.
+- İlerleme ve metinler için yedek indirme / geri yükleme.
+- **Kaydet:** kendi sesini kaydedip örnekle art arda dinle.
+- **Kulak testi:** think/sink, vest/west, ship/sheep, bed/bad, bag/back gibi ses çiftleri.
+- **Kelimelerim:** kaçırdığın kelimeler toplanır; iki kez doğru söylenince listeden çıkar.
+- Kendi metinlerini kaydetme, bağlantıyla paylaşma, Türkçe çeviri, kelime kartı (fonetik ve İngilizce tanım).
+- Günlük hedef, seri ve 7 günlük grafik.
+- Türkçe / İngilizce arayüz, açık / koyu tema, ana ekrana yüklenebilir (PWA).
+- Klavye: Boşluk (dinle), R (söyle), ← → (cümle).
 
-## Çalıştırma
+## Dosyalar
 
-1. Depoyu indir veya klonla.
-2. `index.html` ile `TDA_Logo.png` dosyalarını aynı klasörde tut.
-3. `index.html` dosyasını internet bağlantısı olan güncel bir tarayıcıda aç.
+| Dosya | Görev |
+|---|---|
+| `index.html` | Sayfa ve stiller |
+| `app.js` | Uygulama mantığı ve hazır metinler |
+| `dialog.js` | Diyalog senaryoları ve akışı |
+| `sw.js` | Çevrimdışı önbellek |
+| `manifest.webmanifest`, `icon-*.png` | Ana ekrana yükleme |
+| `TDA_Logo.png` | Logo |
+| `LICENSE` | Apache License 2.0 |
 
-Uygulama arayüz stilini Tailwind CDN’inden alır. Konuşma, tarayıcının `SpeechSynthesis` API’sine ve cihazda kullanılabilir İngilizce seslere bağlıdır; seslerin adı ve niteliği işletim sistemine ve tarayıcıya göre değişebilir. Türkçe çeviri için İngilizce metin MyMemory Translate API’sine gönderilir; bu özellik internet ve üçüncü taraf hizmetin erişilebilir olmasını gerektirir.
+Derleme adımı ve harici kütüphane yoktur.
 
-## Gizlilik notu
+## Çalıştırma ve yayınlama
 
-Çeviri düğmesini kullandığında yazdığın İngilizce metin çeviri hizmetine gönderilir. Hassas veya kişisel metinleri çevirmeden önce bu durumu göz önünde bulundur. Seslendirme için uygulama tarayıcıdaki yerleşik konuşma sentezini kullanır. Bir kelimeye dokunduğunda yalnızca o kelime fonetik yazılış için dictionaryapi.dev’e gönderilir. “Speak and check” kullanırken mikrofon sesi, tarayıcının konuşma tanıma hizmetine (örneğin Chrome’da Google’a) işlenmek üzere gönderilebilir.
+Dosyaları aynı klasörde tutup herhangi bir statik barındırıcıya yükle. Yerelde denemek için:
 
-## Yayınlama
+```
+python3 -m http.server
+```
 
-Tek sayfalı uygulama, `index.html` ve logo dosyası birlikte tutularak statik web barındırıcısında yayımlanabilir. Depoda Apache License 2.0 bulunur; yeniden dağıtımda lisansın bildirim ve koşullarını koru. Üçüncü taraf hizmet ve bileşenler kendi koşullarına tabi olabilir.
+Mikrofon, yükleme ve çevrimdışı özellikleri `https` veya `localhost` üzerinde çalışır. `sw.js` önce ağı dener; yayınladığın güncelleme çevrimiçi kullanıcılara hemen ulaşır. Yeni bir dosya eklersen `sw.js` içindeki `FILES` listesine yaz ve `CACHE` sürümünü artır.
+
+## Gizlilik
+
+- İlerleme, kelimeler, metinler ve ayarlar tarayıcıda (localStorage) kalır.
+- Kendi metnini çevirince metin MyMemory'ye gider.
+- Bir kelimeye dokununca yalnızca o kelime dictionaryapi.dev'e gider.
+- "Söyle" sırasında ses, tarayıcının konuşma tanıma hizmetine gönderilebilir.
+- "Kaydet" ile alınan ses cihazdan çıkmaz.
+- Paylaşım bağlantısı metni adresin `#` bölümünde taşır; sunucuya gönderilmez.
 
 ## Sınırlar
 
-TDA Echo dil eğitimi için yardımcı bir araçtır; resmî bir telaffuz puanı veya profesyonel öğretmen değerlendirmesi sağlamaz; “Speak and check” yüzdesi tarayıcının konuşma tanıma çıktısına dayanan bir tahmindir. Konuşma tanıma Firefox’ta desteklenmez. Kelime vurgulamasının hassasiyeti tarayıcının verdiği konuşma zamanlama bilgisine bağlıdır.
+Skor bir tahmindir, öğretmen değerlendirmesi değildir. Konuşma tanıma Firefox'ta desteklenmez. Ses ve vurgulama kalitesi cihaza ve tarayıcıya göre değişir. Telaffuz ipuçları kelimenin yazılışına bakarak seçilir.
+
+## Lisans
+
+Apache License 2.0
