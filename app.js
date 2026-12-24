@@ -102,6 +102,7 @@ const L = {
   theme: ['Temayı değiştir', 'Switch color theme'], category: ['Kategori', 'Category'], textPick: ['Metin', 'Text'], soundPick: ['Ses çifti', 'Sound pair'], prev: ['Önceki cümle', 'Previous sentence'], next: ['Sonraki cümle', 'Next sentence'],
   daily: ['Günlük konuşma', 'Daily conversation'], travel: ['Seyahat', 'Travel'], work: ['İş', 'Work'], academic: ['Akademik', 'Academic'], drills: ['Ses alıştırmaları', 'Sound drills'], custom: ['Metinlerim', 'My texts'],
   level: ['Seviye', 'Level'], allLevels: ['Her seviye', 'All levels'],
+  echoChip: ['Yankı', 'Echo'], hearMissed: ['Kaçırdıklarımı dinlet', 'Hear missed words'], again: ['Tekrar söyle', 'Try again'], nextSentence: ['Sonraki cümle', 'Next sentence'],
   listen: ['Dinle', 'Listen'], stop: ['Durdur', 'Stop'], sayIt: ['Söyle', 'Say it'], recMe: ['Kaydet', 'Record me'], sentenceN: ['Cümle', 'Sentence'],
   speaking: ['Çalıyor…', 'Playing…'], yourTurn: ['Sıra sende, tekrar et.', 'Your turn, say it now.'], done: ['Bitti. Şimdi “Söyle” ile kendin dene.', 'Done. Now try it with “Say it”.'],
   noTTS: ['Bu tarayıcı seslendirmeyi desteklemiyor.', 'This browser does not support speech playback.'],
@@ -217,6 +218,7 @@ function paint() {
   $('dict').hidden = !dictating;
   $('mDict').setAttribute('aria-pressed', dictating);
   $('checkBtn').disabled = dictating; $('recBtn').disabled = dictating;
+  $('echoBtn').hidden = dictating;
   $('mSent').setAttribute('aria-pressed', mode === 'sentence');
   $('mAll').setAttribute('aria-pressed', mode === 'all');
   const best = store.get('tda-echo-scores', {})[sentences[at]?.text];
@@ -451,6 +453,9 @@ function showResult(heard, first, last) {
   $('score').textContent = pct(score);
   $('verdict').textContent = t(score >= 90 ? 'great' : score >= 60 ? 'good' : 'retry');
   $('heard').textContent = heard;
+  lastMissed = [...new Set(slice.filter((w, i) => scored.has(i) && missed.has(i)).map(w => cleanWord(w.raw)))];
+  $('missedBtn').hidden = !lastMissed.length;
+  $('goNextBtn').hidden = !(mode === 'sentence' && at < sentences.length - 1);
   $('tips').replaceChildren(...[...tipKeys].slice(0, 2).map(k => el('p', { className: 'tip', textContent: tip(k) })));
   $('result').hidden = false;
   $('status').textContent = `${pct(score)} ${t('matched')}`;
@@ -860,7 +865,7 @@ async function importData(file) {
 function deviceReport() {
   const yes = x => x ? 'var' : 'yok';
   return [
-    'TDA Echo v10',
+    'TDA Echo v11',
     `Tarayıcı: ${navigator.userAgent}`,
     `Ekran: ${innerWidth}x${innerHeight}, dil: ${navigator.language}`,
     `Sesli okuma: ${yes(synth)}, İngilizce ses sayısı: ${voices.length}`,
@@ -870,6 +875,20 @@ function deviceReport() {
     `Uygulama içi tarayıcı: ${inApp ? 'evet' : 'hayır'}`,
     `Son sorunlar: ${problems.length ? '\n' + problems.join('\n') : 'yok'}`
   ].join('\n');
+}
+
+/* ---------- Quick controls and next steps ---------- */
+const SPEEDS = [0.7, 0.85, 1, 1.15];
+let lastMissed = [];
+function syncQuick() {
+  $('speedVal').textContent = Number($('speed').value) + '×';
+  $('speedBtn').textContent = `${t('speed')} ${Number($('speed').value)}×`;
+  $('echoBtn').setAttribute('aria-pressed', $('echo').checked);
+}
+function setSpeed(value) { $('speed').value = value; store.setRaw('tda-echo-speed', $('speed').value); syncQuick(); }
+function setEcho(on) { $('echo').checked = on; store.setRaw('tda-echo-echo', on ? '1' : '0'); syncQuick(); }
+function hearWords(list, i = 0) {
+  say(list[i], 0.75, () => { if (i + 1 < list.length) timer = setTimeout(() => hearWords(list, i + 1), 450); });
 }
 
 /* ---------- Shell ---------- */
@@ -893,7 +912,7 @@ function applyLang() {
   document.querySelectorAll('[data-i]').forEach(n => n.textContent = t(n.dataset.i));
   document.querySelectorAll('[data-ia]').forEach(n => n.setAttribute('aria-label', t(n.dataset.ia)));
   $('langBtn').textContent = lang === 'tr' ? 'EN' : 'TR';
-  setPlaying(playing); setCheck(false); setRec(false);
+  setPlaying(playing); setCheck(false); setRec(false); syncQuick();
   fillLevels();
   if ($('cat').value) {
     const drilling = $('item').selectedIndex < 0;
@@ -956,9 +975,14 @@ $('compareBtn').onclick = () => {
   const next = i => say(parts[i].text, 0, () => i + 1 < parts.length ? next(i + 1) : $('audio').play());
   next(0);
 };
-$('speed').oninput = () => { $('speedVal').textContent = Number($('speed').value) + '×'; store.setRaw('tda-echo-speed', $('speed').value); };
+$('speed').oninput = () => setSpeed($('speed').value);
+$('speedBtn').onclick = () => setSpeed(SPEEDS.find(v => v > Number($('speed').value) + 0.001) || SPEEDS[0]);
+$('echoBtn').onclick = () => { setEcho(!$('echo').checked); if ($('echo').checked) toast(t('echoHelp')); };
+$('missedBtn').onclick = () => hearWords(lastMissed);
+$('againBtn').onclick = check;
+$('goNextBtn').onclick = () => { goTo(at + 1); scrollTo(0, 0); };
 $('voice').onchange = () => store.setRaw('tda-echo-voice', $('voice').value);
-['echo', 'loop'].forEach(id => { $(id).checked = store.raw('tda-echo-' + id) === '1'; $(id).onchange = () => store.setRaw('tda-echo-' + id, $(id).checked ? '1' : '0'); });
+['echo', 'loop'].forEach(id => { $(id).checked = store.raw('tda-echo-' + id) === '1'; $(id).onchange = () => { store.setRaw('tda-echo-' + id, $(id).checked ? '1' : '0'); syncQuick(); }; });
 $('pairSet').onchange = () => { stopAll(); resetEar(); };
 $('pairPlay').onclick = () => { if (answered) newPair(); say(answer, 0.85); };
 $('choice0').onclick = () => guess(0);
@@ -995,7 +1019,7 @@ for (const ms of [800, 2500]) setTimeout(() => { if (synth && !voices.length) lo
 if (synth) synth.addEventListener?.('voiceschanged', loadVoices);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-$('speed').value = store.raw('tda-echo-speed') || 1; $('speedVal').textContent = Number($('speed').value) + '×';
+$('speed').value = store.raw('tda-echo-speed') || 1;
 $('goal').value = store.raw('tda-echo-goal') || 5;
 if (innerWidth < 900) $('settings').open = false;
 themeColor();
