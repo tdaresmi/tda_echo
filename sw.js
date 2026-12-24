@@ -1,6 +1,6 @@
 // Network first, so updates show up right away; the cache is only the offline fallback.
-const CACHE = 'tda-echo-v4';
-const FILES = ['./', 'index.html', 'app.js', 'dialog.js', 'manifest.webmanifest', 'TDA_Logo.png', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'tda-echo-v10';
+const FILES = ['./', 'index.html', 'app.js', 'dialog.js', 'manifest.webmanifest', 'TDA_Logo.png', 'dmsans.woff', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('tda-echo-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

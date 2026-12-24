@@ -1,31 +1,42 @@
 'use strict';
 /* ---------- Content ---------- */
-const s = (title, text, tr) => ({ title, text, tr });
+const s = (title, level, text, tr) => ({ title, level, text, tr });
 const SAMPLES = {
   daily: [
-    s('Small Moments, Strong Connections', 'Small moments of conversation can make a day feel brighter. I like to start the morning by asking my family about their plans, then share a cup of tea before work. These simple routines help us stay connected, even when everyone is busy.', 'Küçük sohbet anları bir günü daha güzel hale getirebilir. Sabah güne aileme planlarını sorarak başlamayı, ardından işe gitmeden önce onlarla bir fincan çay içmeyi seviyorum. Bu basit alışkanlıklar, herkes meşgul olduğunda bile bağımızı korumamıza yardımcı oluyor.'),
-    s('A Walk Through the Neighborhood', 'Last Saturday, my friend and I explored a new neighborhood on foot. We found a quiet bookshop, tried a delicious pastry, and talked with a local artist about her work. The afternoon reminded me that a little curiosity can turn an ordinary day into a lovely adventure.', 'Geçen cumartesi arkadaşım ve ben yeni bir mahalleyi yürüyerek keşfettik. Sakin bir kitapçı bulduk, lezzetli bir hamur işi denedik ve yerel bir sanatçıyla eserleri hakkında konuştuk. O öğleden sonra, biraz merakın sıradan bir günü güzel bir maceraya dönüştürebileceğini hatırlattı.'),
-    s('At the Café', 'Hi, could I have a coffee with milk, please? Sure, would you like anything to eat? Just a slice of cake, thank you.', 'Merhaba, sütlü bir kahve alabilir miyim lütfen? Tabii, yiyecek bir şey ister misiniz? Sadece bir dilim pasta, teşekkür ederim.')
+    s('Small Moments, Strong Connections', 'B1', 'Small moments of conversation can make a day feel brighter. I like to start the morning by asking my family about their plans, then share a cup of tea before work. These simple routines help us stay connected, even when everyone is busy.', 'Küçük sohbet anları bir günü daha güzel hale getirebilir. Sabah güne aileme planlarını sorarak başlamayı, ardından işe gitmeden önce onlarla bir fincan çay içmeyi seviyorum. Bu basit alışkanlıklar, herkes meşgul olduğunda bile bağımızı korumamıza yardımcı oluyor.'),
+    s('A Walk Through the Neighborhood', 'B1', 'Last Saturday, my friend and I explored a new neighborhood on foot. We found a quiet bookshop, tried a delicious pastry, and talked with a local artist about her work. The afternoon reminded me that a little curiosity can turn an ordinary day into a lovely adventure.', 'Geçen cumartesi arkadaşım ve ben yeni bir mahalleyi yürüyerek keşfettik. Sakin bir kitapçı bulduk, lezzetli bir hamur işi denedik ve yerel bir sanatçıyla eserleri hakkında konuştuk. O öğleden sonra, biraz merakın sıradan bir günü güzel bir maceraya dönüştürebileceğini hatırlattı.'),
+    s('At the Café', 'A1', 'Hi, could I have a coffee with milk, please? Sure, would you like anything to eat? Just a slice of cake, thank you.', 'Merhaba, sütlü bir kahve alabilir miyim lütfen? Tabii, yiyecek bir şey ister misiniz? Sadece bir dilim pasta, teşekkür ederim.'),
+    s('A Rainy Sunday', 'A2', 'It rained all Sunday, so we stayed at home. My brother made soup while I looked for an old board game. We laughed so much that we forgot about the weather.', 'Pazar günü bütün gün yağmur yağdı, bu yüzden evde kaldık. Ben eski bir kutu oyunu ararken kardeşim çorba yaptı. O kadar çok güldük ki havayı unuttuk.'),
+    s('My Morning', 'A1', 'I get up at seven. I wash my face and drink a glass of water. Then I eat bread and cheese for breakfast.', 'Saat yedide kalkarım. Yüzümü yıkar ve bir bardak su içerim. Sonra kahvaltıda ekmek ve peynir yerim.'),
+    s('My Family', 'A1', 'I have a small family. My mother is a teacher and my father is a driver. We have dinner together every evening.', 'Küçük bir ailem var. Annem öğretmen, babam şoför. Her akşam yemeği birlikte yeriz.')
   ],
   travel: [
-    s('A Smooth Airport Journey', 'At the airport, I keep my passport and boarding pass in an easy-to-reach pocket. After checking the departure screen, I find my gate and fill my water bottle before boarding. A little preparation helps me feel calm and enjoy the start of my journey.', 'Havalimanında pasaportumu ve biniş kartımı kolayca ulaşabileceğim bir cepte tutarım. Kalkış ekranını kontrol ettikten sonra kapımı bulur ve uçağa binmeden önce su şişemi doldururum. Biraz hazırlık yapmak sakin kalmama ve yolculuğumun başlangıcının tadını çıkarmama yardımcı olur.'),
-    s('Discovering a New City', 'When I arrive in a new city, I like to explore it slowly instead of rushing from one attraction to another. I ask local people for recommendations, try a dish I have never tasted, and take time to notice the streets around me. Those small discoveries often become my favorite travel memories.', 'Yeni bir şehre vardığımda, bir turistik yerden diğerine koşmak yerine şehri yavaşça keşfetmeyi severim. Yerel halka önerilerini sorar, daha önce tatmadığım bir yemeği dener ve çevremdeki sokakları fark etmek için zaman ayırırım. Bu küçük keşifler çoğu zaman en sevdiğim seyahat anılarına dönüşür.'),
-    s('Asking for Directions', 'Excuse me, how can I get to the train station? Go straight ahead and turn left at the bank. It is about five minutes on foot.', 'Affedersiniz, tren istasyonuna nasıl gidebilirim? Dümdüz gidin ve bankadan sola dönün. Yürüyerek yaklaşık beş dakika.')
+    s('A Smooth Airport Journey', 'B1', 'At the airport, I keep my passport and boarding pass in an easy-to-reach pocket. After checking the departure screen, I find my gate and fill my water bottle before boarding. A little preparation helps me feel calm and enjoy the start of my journey.', 'Havalimanında pasaportumu ve biniş kartımı kolayca ulaşabileceğim bir cepte tutarım. Kalkış ekranını kontrol ettikten sonra kapımı bulur ve uçağa binmeden önce su şişemi doldururum. Biraz hazırlık yapmak sakin kalmama ve yolculuğumun başlangıcının tadını çıkarmama yardımcı olur.'),
+    s('Discovering a New City', 'B1', 'When I arrive in a new city, I like to explore it slowly instead of rushing from one attraction to another. I ask local people for recommendations, try a dish I have never tasted, and take time to notice the streets around me. Those small discoveries often become my favorite travel memories.', 'Yeni bir şehre vardığımda, bir turistik yerden diğerine koşmak yerine şehri yavaşça keşfetmeyi severim. Yerel halka önerilerini sorar, daha önce tatmadığım bir yemeği dener ve çevremdeki sokakları fark etmek için zaman ayırırım. Bu küçük keşifler çoğu zaman en sevdiğim seyahat anılarına dönüşür.'),
+    s('Asking for Directions', 'A2', 'Excuse me, how can I get to the train station? Go straight ahead and turn left at the bank. It is about five minutes on foot.', 'Affedersiniz, tren istasyonuna nasıl gidebilirim? Dümdüz gidin ve bankadan sola dönün. Yürüyerek yaklaşık beş dakika.'),
+    s('A Missed Bus', 'A2', 'We missed the last bus to the village. Luckily, a kind shop owner called a taxi for us. While we waited, she told us about the best places to visit.', 'Köye giden son otobüsü kaçırdık. Neyse ki nazik bir dükkân sahibi bizim için taksi çağırdı. Beklerken bize gezilecek en güzel yerleri anlattı.'),
+    s('At the Hotel', 'A1', 'This is my room. It has a big bed and a small window. The bathroom is very clean.', 'Burası benim odam. Büyük bir yatağı ve küçük bir penceresi var. Banyo çok temiz.')
   ],
   work: [
-    s('A Job Interview', 'Thank you for inviting me today. I enjoy solving problems and learning new skills. In my last project, I worked closely with a small team and we finished on time.', 'Bugün beni davet ettiğiniz için teşekkür ederim. Sorun çözmeyi ve yeni beceriler öğrenmeyi seviyorum. Son projemde küçük bir ekiple yakın çalıştım ve işi zamanında bitirdik.'),
-    s('In a Meeting', 'Could I add something here? I think we should test the idea with a few users first. After that, we can decide what to build next.', 'Buraya bir şey ekleyebilir miyim? Bence önce fikri birkaç kullanıcıyla denemeliyiz. Sonrasında sırada ne yapacağımıza karar verebiliriz.')
+    s('A Job Interview', 'A2', 'Thank you for inviting me today. I enjoy solving problems and learning new skills. In my last project, I worked closely with a small team and we finished on time.', 'Bugün beni davet ettiğiniz için teşekkür ederim. Sorun çözmeyi ve yeni beceriler öğrenmeyi seviyorum. Son projemde küçük bir ekiple yakın çalıştım ve işi zamanında bitirdik.'),
+    s('In a Meeting', 'B1', 'Could I add something here? I think we should test the idea with a few users first. After that, we can decide what to build next.', 'Buraya bir şey ekleyebilir miyim? Bence önce fikri birkaç kullanıcıyla denemeliyiz. Sonrasında sırada ne yapacağımıza karar verebiliriz.'),
+    s('Explaining a Delay', 'B1', 'I need to let you know about a small delay. We found a problem during testing, and we want to fix it before the release. I will send you an update on Friday.', 'Küçük bir gecikmeyi haber vermem gerekiyor. Test sırasında bir sorun bulduk ve yayından önce düzeltmek istiyoruz. Cuma günü size son durumu göndereceğim.'),
+    s('My Job', 'A1', 'I work in an office. I start at nine and finish at five. I like my job and my friends there.', 'Bir ofiste çalışıyorum. Dokuzda başlayıp beşte bitiriyorum. İşimi ve oradaki arkadaşlarımı seviyorum.')
   ],
   academic: [
-    s('Building a Language Habit', 'Learning a new language takes patience, but short and regular practice can make a real difference. Reading a page aloud helps learners notice rhythm, while listening to a speaker introduces natural pronunciation. Over time, these small steps build confidence and make it easier to express ideas clearly.', 'Yeni bir dil öğrenmek sabır ister; ancak kısa ve düzenli çalışmalar gerçekten fark yaratabilir. Bir sayfayı sesli okumak, öğrenenlerin ritmi fark etmesine yardımcı olurken bir konuşmacıyı dinlemek doğal telaffuzu tanıtır. Zamanla bu küçük adımlar özgüven kazandırır ve fikirleri açıkça ifade etmeyi kolaylaştırır.'),
-    s('Why Good Questions Matter', 'Good research often begins with a clear question. Students can compare reliable sources, look for patterns in the evidence, and explain how their findings support an answer. This process does more than collect information: it encourages careful thinking and helps people understand complex topics from several points of view.', 'İyi bir araştırma çoğu zaman açık bir soruyla başlar. Öğrenciler güvenilir kaynakları karşılaştırabilir, kanıtlardaki örüntüleri arayabilir ve bulgularının bir yanıtı nasıl desteklediğini açıklayabilir. Bu süreç yalnızca bilgi toplamakla kalmaz; dikkatli düşünmeyi teşvik eder ve insanların karmaşık konuları farklı bakış açılarından anlamasına yardımcı olur.')
+    s('Building a Language Habit', 'B1', 'Learning a new language takes patience, but short and regular practice can make a real difference. Reading a page aloud helps learners notice rhythm, while listening to a speaker introduces natural pronunciation. Over time, these small steps build confidence and make it easier to express ideas clearly.', 'Yeni bir dil öğrenmek sabır ister; ancak kısa ve düzenli çalışmalar gerçekten fark yaratabilir. Bir sayfayı sesli okumak, öğrenenlerin ritmi fark etmesine yardımcı olurken bir konuşmacıyı dinlemek doğal telaffuzu tanıtır. Zamanla bu küçük adımlar özgüven kazandırır ve fikirleri açıkça ifade etmeyi kolaylaştırır.'),
+    s('Why Good Questions Matter', 'B1', 'Good research often begins with a clear question. Students can compare reliable sources, look for patterns in the evidence, and explain how their findings support an answer. This process does more than collect information: it encourages careful thinking and helps people understand complex topics from several points of view.', 'İyi bir araştırma çoğu zaman açık bir soruyla başlar. Öğrenciler güvenilir kaynakları karşılaştırabilir, kanıtlardaki örüntüleri arayabilir ve bulgularının bir yanıtı nasıl desteklediğini açıklayabilir. Bu süreç yalnızca bilgi toplamakla kalmaz; dikkatli düşünmeyi teşvik eder ve insanların karmaşık konuları farklı bakış açılarından anlamasına yardımcı olur.'),
+    s('Sleep and Memory', 'B1', 'Sleep plays an important role in learning. During the night, the brain sorts through the events of the day and strengthens useful memories. This is one reason why studying all night often gives poor results.', 'Uyku öğrenmede önemli bir rol oynar. Gece boyunca beyin günün olaylarını ayıklar ve işe yarar anıları güçlendirir. Bütün gece ders çalışmanın çoğu zaman kötü sonuç vermesinin bir nedeni budur.'),
+    s('A Visit to the Library', 'A2', 'On Tuesday, I went to the library to study. It was quiet and warm inside. I borrowed two books about animals.', 'Salı günü ders çalışmak için kütüphaneye gittim. İçerisi sessiz ve sıcaktı. Hayvanlar hakkında iki kitap ödünç aldım.')
   ],
   drills: [
-    s('TH sounds', 'Three thin thieves thought about the thick, thorny thistle on Thursday.', 'Üç ince hırsız, perşembe günü kalın ve dikenli devedikenini düşündü.'),
-    s('V and W', 'Vivian will visit the village on Wednesday, while Victor wants a very warm vest.', 'Vivian çarşamba günü köyü ziyaret edecek; Victor ise çok sıcak tutan bir yelek istiyor.'),
-    s('Short I and long EE', "Did the ship sit on the sheep's seat? He will sleep, then slip into his big bed.", 'Gemi, koyunun koltuğuna mı oturdu? Uyuyacak, sonra da büyük yatağına süzülecek.'),
-    s('Bad or bed', 'The man said ten men sat on the sand. Dad left his red bag beside the bed.', 'Adam, on adamın kumun üzerinde oturduğunu söyledi. Babam kırmızı çantasını yatağın yanında bıraktı.'),
-    s('Past tense -ed', 'She walked home, opened the door, and started dinner. Then she called a friend and waited.', 'Eve yürüdü, kapıyı açtı ve akşam yemeğine başladı. Sonra bir arkadaşını aradı ve bekledi.')
+    s('TH sounds', 'B1', 'Three thin thieves thought about the thick, thorny thistle on Thursday.', 'Üç ince hırsız, perşembe günü kalın ve dikenli devedikenini düşündü.'),
+    s('V and W', 'A2', 'Vivian will visit the village on Wednesday, while Victor wants a very warm vest.', 'Vivian çarşamba günü köyü ziyaret edecek; Victor ise çok sıcak tutan bir yelek istiyor.'),
+    s('Short I and long EE', 'A2', "Did the ship sit on the sheep's seat? He will sleep, then slip into his big bed.", 'Gemi, koyunun koltuğuna mı oturdu? Uyuyacak, sonra da büyük yatağına süzülecek.'),
+    s('Bad or bed', 'A1', 'The man said ten men sat on the sand. Dad left his red bag beside the bed.', 'Adam, on adamın kumun üzerinde oturduğunu söyledi. Babam kırmızı çantasını yatağın yanında bıraktı.'),
+    s('Past tense -ed', 'A1', 'She walked home, opened the door, and started dinner. Then she called a friend and waited.', 'Eve yürüdü, kapıyı açtı ve akşam yemeğine başladı. Sonra bir arkadaşını aradı ve bekledi.'),
+    s('R and L', 'A2', 'Larry rarely reads long letters. Laura loves red roses and yellow lilies. The road to the lake is really lovely.', 'Larry nadiren uzun mektup okur. Laura kırmızı gülleri ve sarı zambakları sever. Göle giden yol gerçekten çok güzel.'),
+    s('Silent letters', 'B1', 'I know the knight will climb down and write an honest answer in an hour.', 'Şövalyenin aşağı ineceğini ve bir saat içinde dürüst bir cevap yazacağını biliyorum.')
   ]
 };
 
@@ -37,6 +48,8 @@ const TIPS = {
   ed: ['-ed: çoğu kelimede ayrı hece değildir (walked ≈ “walkt”). t veya d’den sonra “ıd” okunur.', '-ed is usually not a new syllable (walked ≈ “walkt”), except after t or d.'],
   ee: ['“ship” sesi kısa ve gevşek; “sheep” sesi uzun, dudaklar gülümser gibi.', '“ship” is short and relaxed; “sheep” is long, with spread lips.'],
   ae: ['“bad” derken ağzını “bed”e göre daha fazla aç.', 'Open your mouth wider for “bad” than for “bed”.'],
+  uh: ['“cup” sesi kısa ve ağzın yarı açık; “cap” için çeneyi daha çok indir, dudakları yana aç.', '“cup” is short with a half-open mouth; for “cap” drop the jaw further and spread the lips.'],
+  z: ['z derken boğazın titrer, s derken titremez. Sondaki z’yi s yapma.', 'Your throat vibrates for z, not for s. Don’t turn a final z into s.'],
   end: ['Sondaki d ve g’yi t ve k’ye çevirme; önceki ünlüyü de biraz uzat.', 'Keep final d and g voiced, and hold the vowel before them a bit longer.']
 };
 const PAIRS = [
@@ -44,6 +57,8 @@ const PAIRS = [
   { key: 'w', name: 'v / w', pairs: [['vest', 'west'], ['vine', 'wine'], ['vet', 'wet'], ['verse', 'worse']] },
   { key: 'ee', name: 'ship / sheep', pairs: [['ship', 'sheep'], ['sit', 'seat'], ['live', 'leave'], ['fill', 'feel'], ['slip', 'sleep']] },
   { key: 'ae', name: 'bed / bad', pairs: [['bed', 'bad'], ['men', 'man'], ['pen', 'pan'], ['send', 'sand']] },
+  { key: 'uh', name: 'cup / cap', pairs: [['cup', 'cap'], ['cut', 'cat'], ['hut', 'hat'], ['fun', 'fan']] },
+  { key: 'z', name: 's / z', pairs: [['price', 'prize'], ['ice', 'eyes'], ['bus', 'buzz'], ['rice', 'rise']] },
   { key: 'end', name: 'bag / back', pairs: [['bag', 'back'], ['bed', 'bet'], ['card', 'cart'], ['ride', 'write']] }
 ];
 
@@ -75,7 +90,8 @@ const L = {
   earTitle: ['Hangi kelimeyi duydun?', 'Which word did you hear?'], playWord: ['Kelimeyi dinlet', 'Play the word'], hearBoth: ['İkisini de dinle', 'Hear both'], correct: ['Doğru', 'Correct'],
   earNote: ['Bazı tarayıcı seslerinde fark zor duyulur. Dinleme ayarlarından başka bir ses dene.', 'Some browser voices make the difference hard to hear. Try another voice in the listening settings.'],
   wordsTitle: ['Çalışılacak kelimeler', 'Words to practice'],
-  wordsHelp: ['Kaçırdığın kelimeler burada toplanır. İki kez doğru söylersen listeden çıkar.', 'Words you miss are saved here. Say one correctly twice and it leaves the list.'],
+  wordsHelp: ['Kaçırdığın kelimeler burada toplanır. Doğru söyledikçe tekrar aralığı uzar (1 gün, 3 gün); üç ayrı tekrarda doğruysa listeden çıkar.', 'Words you miss are saved here. Each correct answer spaces out the review (1 day, then 3); after three correct reviews the word leaves the list.'],
+  dueToday: ['Bugün tekrar edilecek:', 'Due today:'], dueNow: ['bugün', 'due now'],
   drill: ['Bu kelimelerle çalış', 'Practice these words'],
   noWords: ['Henüz kelime yok. Pratik sekmesinde “Söyle” düğmesini kullan; kaçırdıkların burada görünür.', 'No words yet. Use “Say it” in Practice and missed words appear here.'],
   streak: ['gün seri', 'day streak'], today: ['bugün', 'today'], best: ['en iyi skor', 'best score'], goal: ['Günlük hedef', 'Daily goal'], week: ['Son 7 gün', 'Last 7 days'],
@@ -85,6 +101,7 @@ const L = {
   noAccount: ['Hesap gerekmez', 'No account required'], install: ['Yükle', 'Install'],
   theme: ['Temayı değiştir', 'Switch color theme'], category: ['Kategori', 'Category'], textPick: ['Metin', 'Text'], soundPick: ['Ses çifti', 'Sound pair'], prev: ['Önceki cümle', 'Previous sentence'], next: ['Sonraki cümle', 'Next sentence'],
   daily: ['Günlük konuşma', 'Daily conversation'], travel: ['Seyahat', 'Travel'], work: ['İş', 'Work'], academic: ['Akademik', 'Academic'], drills: ['Ses alıştırmaları', 'Sound drills'], custom: ['Metinlerim', 'My texts'],
+  level: ['Seviye', 'Level'], allLevels: ['Her seviye', 'All levels'],
   listen: ['Dinle', 'Listen'], stop: ['Durdur', 'Stop'], sayIt: ['Söyle', 'Say it'], recMe: ['Kaydet', 'Record me'], sentenceN: ['Cümle', 'Sentence'],
   speaking: ['Çalıyor…', 'Playing…'], yourTurn: ['Sıra sende, tekrar et.', 'Your turn, say it now.'], done: ['Bitti. Şimdi “Söyle” ile kendin dene.', 'Done. Now try it with “Say it”.'],
   noTTS: ['Bu tarayıcı seslendirmeyi desteklemiyor.', 'This browser does not support speech playback.'],
@@ -103,6 +120,13 @@ const L = {
   maybeNot: ['Bu İngilizce olmayabilir. Yine de İngilizce sesle okunur.', 'This may not be English. It will still be read with an English voice.'],
   looksOk: ['Hazır.', 'Ready.'],
   translating: ['Çevriliyor…', 'Translating…'], trFail: ['Çeviri şu an alınamadı. Biraz sonra yeniden dene.', 'Translation is unavailable right now. Try again shortly.'],
+  silent: ['Ses başlamadı. Telefonun sesini ve İngilizce konuşma sesinin yüklü olduğunu kontrol edip yeniden dene.', 'No sound started. Check your volume and that an English voice is installed, then try again.'],
+  inApp: ['Bu uygulama içi tarayıcıda ses ve mikrofon çalışmayabilir. Sayfayı Chrome veya Safari’de aç.', 'Sound and microphone may not work in this in-app browser. Open the page in Chrome or Safari.'],
+  noVoice: ['Bu cihazda İngilizce ses bulunamadı. Telefon ayarlarındaki metin okuma bölümünden İngilizce ses yükle.', 'No English voice on this device. Install one in your phone’s text-to-speech settings.'],
+  copyLink: ['Bağlantıyı kopyala', 'Copy link'],
+  diag: ['Bir şey çalışmıyor mu?', 'Something not working?'],
+  diagHelp: ['Bu raporu kopyalayıp geliştiriciye gönder. Metinlerini ve kayıtlarını içermez; yalnızca cihaz özellikleri ve hata adları vardır.', 'Copy this report and send it to the developer. It holds no texts or recordings, only device features and error names.'],
+  diagCopy: ['Raporu kopyala', 'Copy report'], reportCopied: ['Rapor kopyalandı.', 'Report copied.'], reportFail: ['Kopyalanamadı. Metni elle seçip kopyala.', 'Could not copy. Select the text by hand.'],
   noDef: ['Tanım bulunamadı.', 'No definition found.'], loading: ['Yükleniyor…', 'Loading…'],
   added: ['Kelime eklendi.', 'Word added.'], copied: ['Bağlantı kopyalandı.', 'Link copied.'], copyFail: ['Bağlantı kopyalanamadı.', 'Could not copy the link.'],
   right: ['Doğru! Duyduğun:', 'Correct! You heard:'], wrong: ['Değil. Duyduğun:', 'Not quite. You heard:'],
@@ -123,6 +147,12 @@ const t = key => L[key][lang === 'tr' ? 0 : 1];
 const tip = key => TIPS[key][lang === 'tr' ? 0 : 1];
 const pct = n => lang === 'tr' ? '%' + n : n + '%';
 const synth = window.speechSynthesis;
+const hush = () => { if (synth && (synth.speaking !== false || synth.pending !== false)) synth.cancel(); };
+/* Recent problems, shown only in the device report on the Progress tab. */
+const problems = [];
+function note(what) { problems.push(`${new Date().toTimeString().slice(0, 8)} ${what}`); if (problems.length > 12) problems.shift(); }
+addEventListener('error', e => note(`script: ${e.message} (${e.lineno})`));
+addEventListener('unhandledrejection', e => note(`promise: ${e.reason?.message || e.reason}`));
 let toastTimer;
 function toast(msg) { const el = $('toast'); el.textContent = msg; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => el.hidden = true, 2500); }
 function el(tag, props = {}, ...kids) { const node = Object.assign(document.createElement(tag), props); node.append(...kids); return node; }
@@ -181,7 +211,9 @@ function paint() {
   sentences.forEach((sent, i) => sent.node.classList.toggle('dim', single() && i !== at));
   const dictating = mode === 'dictation';
   $('text').classList.toggle('dictating', dictating);
-  $('text').setAttribute('aria-hidden', dictating);
+  const masked = dictating && !sentences[at]?.node.classList.contains('revealed');
+  $('text').setAttribute('aria-hidden', masked);
+  words.forEach(w => w.node.tabIndex = !masked && (!single() || w.sentence === at) ? 0 : -1);
   $('dict').hidden = !dictating;
   $('mDict').setAttribute('aria-pressed', dictating);
   $('checkBtn').disabled = dictating; $('recBtn').disabled = dictating;
@@ -202,15 +234,26 @@ function goTo(i) {
 }
 
 /* ---------- Speaking ---------- */
-let voices = [], playing = false, run = 0, timer, utterance;
+let voices = [], playing = false, run = 0, timer, watch, utterance;
 function loadVoices() {
   voices = synth ? synth.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)) : [];
   const sel = $('voice'), saved = store.raw('tda-echo-voice');
   sel.textContent = '';
   sel.append(new Option(t('autoVoice'), ''), ...voices.map(v => new Option(`${v.name} (${v.lang})`, v.voiceURI)));
   if (voices.some(v => v.voiceURI === saved)) sel.value = saved;
+  showNotice();
+}
+const inApp = /Instagram|FBAN|FBAV|Line\/|; wv\)/i.test(navigator.userAgent);
+function showNotice() {
+  const noEnglish = synth && synth.getVoices().length > 0 && !voices.length;
+  const key = inApp ? 'inApp' : !synth ? 'noTTS' : noEnglish ? 'noVoice' : '';
+  $('notice').hidden = !key;
+  $('noticeText').textContent = key ? t(key) : '';
+  $('noticeCopy').hidden = key !== 'inApp';
 }
 const pickVoice = () => voices.find(v => v.voiceURI === $('voice').value) || voices.find(v => /^en[-_]US/i.test(v.lang)) || voices[0];
+const isApple = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+if (synth && isApple) addEventListener('click', () => { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); }, { capture: true, once: true });
 function makeUtterance(text, rate) {
   const u = new SpeechSynthesisUtterance(text), v = pickVoice();
   u.lang = v ? v.lang : 'en-US'; if (v) u.voice = v;
@@ -227,13 +270,14 @@ function say(text, rate, then) {
 }
 /* Long sentences are cut at commas because some browsers stop long utterances. */
 function chunks(sent) {
-  if (sent.text.length <= 180) return [{ offset: 0, text: sent.text }];
+  const max = Math.round(170 * Math.min(1, Number($('speed').value) || 1));
+  if (sent.text.length <= max) return [{ offset: 0, text: sent.text }];
   const out = []; let from = 0;
-  while (sent.text.length - from > 180) {
-    const piece = sent.text.slice(from, from + 180);
+  while (sent.text.length - from > max) {
+    const piece = sent.text.slice(from, from + max);
     let cut = Math.max(piece.lastIndexOf(', '), piece.lastIndexOf('; '), piece.lastIndexOf(': '));
-    if (cut < 60) cut = piece.lastIndexOf(' ');
-    if (cut < 1) cut = 179;
+    if (cut < max / 3) cut = piece.lastIndexOf(' ');
+    if (cut < 1) cut = max - 1;
     out.push({ offset: from, text: sent.text.slice(from, from + cut + 1) });
     from += cut + 1;
   }
@@ -253,12 +297,13 @@ async function keepAwake() {
 }
 function setPlaying(on) {
   playing = on; keepAwake();
+  $('listenBtn').classList.toggle('playing', on);
   $('listenIcon').setAttribute('href', on ? '#i-stop' : '#i-play');
   $('listenLabel').textContent = t(on ? 'stop' : 'listen');
 }
 function stopSpeech() {
-  run++; clearTimeout(timer);
-  if (synth) synth.cancel();
+  run++; clearTimeout(timer); clearTimeout(watch);
+  hush();
   if (playing) { setPlaying(false); clearMarks(false); $('status').textContent = ''; }
 }
 function play() {
@@ -275,7 +320,7 @@ function finish() {
 }
 function speakSentence(si, id) {
   const sent = sentences[si], parts = chunks(sent);
-  let k = 0, started = 0;
+  let k = 0, started = Date.now();
   clearMarks(false);
   if (single()) { const moved = at !== si; at = si; paint(); if (moved && !$('tr').hidden) translate(); }
   const next = () => {
@@ -286,11 +331,13 @@ function speakSentence(si, id) {
     let boundary = false;
     utterance.onstart = () => {
       if (id !== run) return;
-      started = started || Date.now();
+      clearTimeout(watch);
+      if (k === 1) started = Date.now();
       $('status').textContent = t('speaking');
       if (!boundary) for (let i = sent.first; i <= sent.last; i++) words[i].node.classList.add('seg-on');
     };
     utterance.onboundary = e => {
+      clearTimeout(watch);
       if (id !== run || (e.name && e.name !== 'word')) return;
       boundary = true;
       const pos = part.offset + e.charIndex;
@@ -302,12 +349,17 @@ function speakSentence(si, id) {
         if (mode === 'all' && pos >= w.start) $('bar').style.width = `${(i + 1) / words.length * 100}%`;
       }
     };
-    utterance.onend = next;
+    utterance.onend = () => { clearTimeout(watch); next(); };
     utterance.onerror = e => {
       if (id !== run || e.error === 'canceled' || e.error === 'interrupted') return;
-      stopSpeech(); $('status').textContent = t('ttsError');
+      note(`speech: ${e.error}`); stopSpeech(); $('status').textContent = t('ttsError');
     };
     synth.speak(utterance);
+    clearTimeout(watch);
+    watch = setTimeout(() => {
+      if (id !== run || synth.speaking) return;
+      note('speech: did not start'); stopSpeech(); $('status').textContent = t('silent');
+    }, 6000);
   };
   next();
 }
@@ -360,14 +412,20 @@ function compare(target, heard) {
   }
   return { missed, scored, score: scored.size ? Math.round((scored.size - missed.size) / scored.size * 100) : 0 };
 }
+const inDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return dayKey(d); };
+const isDue = x => !x.due || x.due <= inDays(0);
+/* A word leaves the list after three correct answers on three separate review days. */
 function updateBank(raws, missed, scored) {
   let bank = store.get('tda-echo-words', []);
   raws.forEach((raw, i) => {
     if (!scored.has(i)) return;
     const word = cleanWord(raw), entry = bank.find(x => x.w === word);
     if (missed.has(i)) {
-      if (entry) { entry.n++; entry.ok = 0; } else if (word.length > 1 && !COMMON.has(word)) bank.unshift({ w: word, n: 1, ok: 0 });
-    } else if (entry && ++entry.ok >= 2) bank = bank.filter(x => x !== entry);
+      if (entry) { entry.n++; entry.ok = 0; entry.due = inDays(0); } else if (word.length > 1 && !COMMON.has(word)) bank.unshift({ w: word, n: 1, ok: 0, due: inDays(0) });
+    } else if (entry && isDue(entry)) {
+      if (++entry.ok >= 3) bank = bank.filter(x => x !== entry);
+      else entry.due = inDays(entry.ok === 1 ? 1 : 3);
+    }
   });
   store.set('tda-echo-words', bank.slice(0, 100));
 }
@@ -404,11 +462,11 @@ function setCheck(on) { $('checkBtn').classList.toggle('live', on); $('checkLabe
 function recognise(target, onStatus, onEnd) {
   const rec = new SR(), android = /Android/i.test(navigator.userAgent);
   let heard = '', failed = false;
-  const arm = ms => { clearTimeout(rec.quiet); rec.quiet = setTimeout(() => rec.stop(), ms); };
+  const arm = ms => { clearTimeout(rec.quiet); rec.quiet = setTimeout(() => rec.halt(), ms); };
   rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true;
   rec.onresult = e => {
     const finals = []; let interim = '';
-    for (const r of e.results) {
+    for (const r of Array.from(e.results)) {
       const part = r[0].transcript.trim();
       if (!r.isFinal) { interim += ' ' + part; continue; }
       /* Some Android browsers repeat the growing sentence in every final result. */
@@ -418,23 +476,38 @@ function recognise(target, onStatus, onEnd) {
     heard = (finals.join(' ') + interim).trim();
     onStatus(heard || t('listening'));
     arm(3000);
-    if (!interim && compare(target, heard).score === 100) rec.stop();
+    if (!interim && compare(target, heard).score === 100) rec.halt();
   };
   rec.onerror = e => {
     if (e.error === 'aborted') return;
+    note(`recognition: ${e.error}`);
     failed = true;
     onStatus(t(e.error === 'not-allowed' ? 'micBlocked' : e.error === 'no-speech' ? 'noSpeech' : 'recFail'));
   };
-  rec.onend = () => {
-    clearTimeout(rec.quiet); recognizer = null; setCheck(false);
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    clearTimeout(rec.quiet); clearTimeout(rec.kill); recognizer = null; setCheck(false);
     if (!heard && !failed) onStatus(t('noSpeech'));
     onEnd(heard);
   };
+  rec.onend = finish;
+  rec.halt = () => {
+    clearTimeout(rec.kill);
+    rec.kill = setTimeout(() => {
+      note('recognition: no end event');
+      rec.onresult = rec.onend = rec.onerror = null;
+      try { rec.abort(); } catch (_) {}
+      finish();
+    }, 2500);
+    rec.stop();
+  };
   try { rec.start(); recognizer = rec; arm(9000); onStatus(t('listening')); return true; }
-  catch (_) { onStatus(t('recFail')); return false; }
+  catch (e) { note(`recognition start: ${e.name}`); onStatus(t('recFail')); return false; }
 }
 function check() {
-  if (recognizer) return recognizer.stop();
+  if (recognizer) return recognizer.halt();
   if (mode === 'dictation') return;
   if (!SR) { $('status').textContent = t('noSR'); return; }
   stopAll(); clearMarks(true); $('result').hidden = true;
@@ -445,9 +518,10 @@ function check() {
 }
 function abortCheck() {
   if (!recognizer) return;
-  clearTimeout(recognizer.quiet);
+  clearTimeout(recognizer.quiet); clearTimeout(recognizer.kill);
   recognizer.onresult = recognizer.onend = recognizer.onerror = null;
   recognizer.abort(); recognizer = null; setCheck(false);
+  document.querySelectorAll('.say.live').forEach(b => b.classList.remove('live'));
 }
 
 /* ---------- Dictation ---------- */
@@ -461,7 +535,7 @@ function checkDictation() {
   stopSpeech();
   const sent = sentences[at], slice = words.slice(sent.first, sent.last + 1);
   const { missed, scored, score } = compare(slice.map(w => w.raw), typed);
-  clearMarks(true); sent.node.classList.add('revealed');
+  clearMarks(true); sent.node.classList.add('revealed'); paint();
   slice.forEach((w, i) => { if (scored.has(i)) w.node.classList.add(missed.has(i) ? 'miss' : 'ok'); });
   $('dictResult').textContent = `${pct(score)} ${t('dictScore')}`;
   mark('dict');
@@ -500,7 +574,7 @@ async function record() {
       $('mine').scrollIntoView({ block: 'nearest' });
     };
     rec.start(); recorder = rec; setRec(true); $('status').textContent = t('recording');
-  } catch (e) { $('status').textContent = t(e.name === 'NotAllowedError' ? 'micBlocked' : 'recFail'); }
+  } catch (e) { note(`recording: ${e.name}`); $('status').textContent = t(e.name === 'NotAllowedError' ? 'micBlocked' : 'recFail'); }
   finally { asking = false; }
 }
 function stopAll() { stopSpeech(); abortCheck(); cancelRecording(); $('audio').pause(); if (typeof pauseDialogue === 'function') pauseDialogue(); }
@@ -561,12 +635,16 @@ async function translate() {
 /* ---------- Picking and editing text ---------- */
 const titleOf = text => text.length > 34 ? text.slice(0, 34).trim() + '…' : text;
 function fillPickers(cat, index) {
-  const cats = [...Object.keys(SAMPLES), ...(custom.length ? ['custom'] : [])];
-  if (!cats.includes(cat)) { cat = 'daily'; index = 0; }
+  const level = $('level').value;
+  const fits = (c, x) => c === 'custom' || !level || x.level === level;
+  const listOf = c => c === 'custom' ? custom : SAMPLES[c];
+  const cats = [...Object.keys(SAMPLES), 'custom'].filter(c => listOf(c).some(x => fits(c, x)));
+  if (!cats.includes(cat)) { cat = cats[0]; index = 0; }
   $('cat').replaceChildren(...cats.map(c => new Option(t(c), c)));
   $('cat').value = cat;
-  const list = cat === 'custom' ? custom : SAMPLES[cat];
-  $('item').replaceChildren(...list.map((x, i) => new Option(x.title || titleOf(x.text), i)));
+  const list = listOf(cat), shown = [...list.keys()].filter(i => fits(cat, list[i]));
+  if (!shown.includes(index)) index = shown[0];
+  $('item').replaceChildren(...shown.map(i => new Option('', i)));
   $('item').value = index;
   refreshTicks();
   $('deleteBtn').hidden = cat !== 'custom';
@@ -574,14 +652,20 @@ function fillPickers(cat, index) {
 }
 function refreshTicks() {
   const cat = $('cat').value, list = cat === 'custom' ? custom : SAMPLES[cat] || [], scores = store.get('tda-echo-scores', {});
-  list.forEach((x, i) => {
+  for (const option of $('item').options) {
+    const x = list[option.value];
     const done = splitSentences(x.text).every(p => scores[p.text] >= 80);
-    if ($('item').options[i]) $('item').options[i].text = (done ? '✓ ' : '') + (x.title || titleOf(x.text));
-  });
+    option.text = (done ? '✓ ' : '') + (x.title ? `${x.title} (${x.level})` : titleOf(x.text));
+  }
+}
+function fillLevels() {
+  const keep = store.raw('tda-echo-level') || '';
+  $('level').replaceChildren(new Option(t('allLevels'), ''), ...['A1', 'A2', 'B1'].map(x => new Option(x, x)));
+  $('level').value = keep;
 }
 function choose(cat, index) {
   const item = fillPickers(cat, index);
-  store.set('tda-echo-last', [$('cat').value, index]);
+  store.set('tda-echo-last', [$('cat').value, Number($('item').value)]);
   setText(item);
 }
 const TR_WORDS = new Set('bir ve ama çünkü için değil nasıl nerede neden çok teşekkür merhaba günaydın lütfen istiyorum bugün yarın evet hayır ben bu ne mi'.split(' '));
@@ -651,16 +735,18 @@ function guess(i) {
 
 /* ---------- Words and progress ---------- */
 function renderWords() {
-  const bank = store.get('tda-echo-words', []);
+  const bank = store.get('tda-echo-words', []).sort((a, b) => (a.due || '').localeCompare(b.due || ''));
+  $('dueCount').textContent = bank.length ? `${t('dueToday')} ${bank.filter(isDue).length} / ${bank.length}` : '';
   $('noWords').hidden = bank.length > 0; $('drillBtn').hidden = !bank.length;
   $('wordList').replaceChildren(...bank.map(x => el('li', { className: 'word' },
     el('b', { textContent: x.w, lang: 'en' }),
-    el('span', { className: 'small muted', textContent: `${x.n} ${t('missed')}` }),
+    el('span', { className: 'small muted', textContent: `${x.n ? `${x.n} ${t('missed')}, ` : ''}${isDue(x) ? t('dueNow') : new Date(x.due + 'T12:00').toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-US', { day: 'numeric', month: 'short' })}` }),
     el('button', { textContent: t('hear'), onclick: () => say(x.w, 0.75) }),
     el('button', { className: 'plain', textContent: t('remove'), onclick: () => { store.set('tda-echo-words', bank.filter(y => y.w !== x.w)); renderWords(); } }))));
 }
 function drill() {
-  const text = store.get('tda-echo-words', []).slice(0, 12).map(x => x.w[0].toUpperCase() + x.w.slice(1) + '.').join(' ').slice(0, 500);
+  const bank = store.get('tda-echo-words', []), due = bank.filter(isDue);
+  const text = (due.length ? due : bank).slice(0, 12).map(x => x.w[0].toUpperCase() + x.w.slice(1) + '.').join(' ').slice(0, 500);
   showTab('practice'); setMode('sentence');
   setText({ text });
   $('item').selectedIndex = -1; $('deleteBtn').hidden = true;
@@ -723,7 +809,7 @@ function openTask(key) {
 
 /* ---------- Say a sound pair ---------- */
 function sayPair(i) {
-  if (recognizer) return recognizer.stop();
+  if (recognizer) return recognizer.halt();
   stopAll();
   const chosen = pair || set().pairs[0], word = chosen[i], other = chosen[1 - i], button = $('say' + i), out = $('sayFeedback');
   const started = recognise([word], msg => out.textContent = msg, heard => {
@@ -770,6 +856,22 @@ async function importData(file) {
   } catch (_) { toast(t('importFail')); }
 }
 
+/* ---------- Device report ---------- */
+function deviceReport() {
+  const yes = x => x ? 'var' : 'yok';
+  return [
+    'TDA Echo v10',
+    `Tarayıcı: ${navigator.userAgent}`,
+    `Ekran: ${innerWidth}x${innerHeight}, dil: ${navigator.language}`,
+    `Sesli okuma: ${yes(synth)}, İngilizce ses sayısı: ${voices.length}`,
+    `Seçili ses: ${pickVoice()?.name || 'yok'}`,
+    `Konuşma tanıma: ${yes(SR)}`,
+    `Ses kaydı: ${yes(navigator.mediaDevices && window.MediaRecorder)}`,
+    `Uygulama içi tarayıcı: ${inApp ? 'evet' : 'hayır'}`,
+    `Son sorunlar: ${problems.length ? '\n' + problems.join('\n') : 'yok'}`
+  ].join('\n');
+}
+
 /* ---------- Shell ---------- */
 function showTab(name) {
   stopAll();
@@ -777,7 +879,7 @@ function showTab(name) {
   ['practice', 'dialog', 'ear', 'words', 'progress'].forEach(v => $('v-' + v).hidden = v !== name);
   $('dock').hidden = name !== 'practice';
   if (name === 'words') renderWords();
-  if (name === 'progress') renderStats();
+  if (name === 'progress') { renderStats(); $('diag').open = false; }
   if (name === 'practice') renderPlan();
   scrollTo(0, 0);
 }
@@ -792,8 +894,12 @@ function applyLang() {
   document.querySelectorAll('[data-ia]').forEach(n => n.setAttribute('aria-label', t(n.dataset.ia)));
   $('langBtn').textContent = lang === 'tr' ? 'EN' : 'TR';
   setPlaying(playing); setCheck(false); setRec(false);
-  const keep = $('item').selectedIndex;
-  if ($('cat').value) { fillPickers($('cat').value, Math.max(0, keep)); $('item').selectedIndex = keep; }
+  fillLevels();
+  if ($('cat').value) {
+    const drilling = $('item').selectedIndex < 0;
+    fillPickers($('cat').value, Number($('item').value));
+    if (drilling) $('item').selectedIndex = -1;
+  }
   $('pairSet').replaceChildren(...PAIRS.map((p, i) => new Option(p.name, i)));
   resetEar(); loadVoices(); renderStats(); renderWords(); renderPlan();
   if (typeof fillDialogueMenus === 'function') { fillDialogueMenus(); renderDialogue(); }
@@ -806,8 +912,9 @@ $('themeBtn').onclick = () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next; store.setRaw('tda-echo-theme', next); themeColor();
 };
-const themeColor = () => document.querySelector('meta[name=theme-color]').content = document.documentElement.dataset.theme === 'dark' ? '#0b111f' : '#f3f6fb';
+const themeColor = () => document.querySelector('meta[name=theme-color]').content = document.documentElement.dataset.theme === 'dark' ? '#070d1c' : '#ffffff';
 $('cat').onchange = () => choose($('cat').value, 0);
+$('level').onchange = () => { store.setRaw('tda-echo-level', $('level').value); choose($('cat').value, Number($('item').value)); };
 $('item').onchange = () => choose($('cat').value, Number($('item').value));
 $('editBtn').onclick = () => { stopAll(); $('editor').hidden = false; $('input').value = $('cat').value === 'custom' ? current.text : ''; onInput(); $('input').focus(); };
 $('cancelBtn').onclick = () => $('editor').hidden = true;
@@ -815,11 +922,12 @@ $('input').oninput = onInput;
 $('useBtn').onclick = () => { const text = $('input').value.trim().replace(/\s+/g, ' '); if (!validate(text).ok) return; $('editor').hidden = true; saveCustom(text); };
 $('deleteBtn').onclick = () => { custom.splice(Number($('item').value), 1); store.set('tda-echo-texts', custom); choose(custom.length ? 'custom' : 'daily', 0); };
 $('shareBtn').onclick = share;
+$('noticeCopy').onclick = async () => { try { await navigator.clipboard.writeText(location.href); toast(t('copied')); } catch (_) { toast(t('copyFail')); } };
 $('mSent').onclick = () => setMode('sentence');
 $('mAll').onclick = () => setMode('all');
 $('mDict').onclick = () => setMode('dictation');
 $('dictCheck').onclick = checkDictation;
-$('dictShow').onclick = () => { sentences[at].node.classList.add('revealed'); };
+$('dictShow').onclick = () => { sentences[at].node.classList.add('revealed'); paint(); };
 $('dictInput').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); checkDictation(); } };
 $('trBtn').onclick = () => { $('tr').hidden = !$('tr').hidden; paint(); if (!$('tr').hidden) translate(); };
 $('text').onclick = e => {
@@ -829,6 +937,7 @@ $('text').onclick = e => {
   if (mode === 'sentence' && w.sentence !== at) goTo(w.sentence);
   openWord(w.raw);
 };
+$('text').onkeydown = e => { if (e.key === 'Enter' && e.target.matches('.w')) e.target.click(); };
 $('wcClose').onclick = () => $('wordCard').hidden = true;
 $('wcSlow').onclick = () => say(cardWord, 0.6);
 $('wcNorm').onclick = () => say(cardWord, 1);
@@ -843,8 +952,9 @@ $('recBtn').onclick = record;
 $('prevBtn').onclick = () => goTo(at - 1);
 $('nextBtn').onclick = () => goTo(at + 1);
 $('compareBtn').onclick = () => {
-  const text = single() ? sentences[at].text : current.text;
-  say(text, 0, () => $('audio').play());
+  const parts = (single() ? [sentences[at]] : sentences).flatMap(chunks);
+  const next = i => say(parts[i].text, 0, () => i + 1 < parts.length ? next(i + 1) : $('audio').play());
+  next(0);
 };
 $('speed').oninput = () => { $('speedVal').textContent = Number($('speed').value) + '×'; store.setRaw('tda-echo-speed', $('speed').value); };
 $('voice').onchange = () => store.setRaw('tda-echo-voice', $('voice').value);
@@ -855,6 +965,11 @@ $('choice0').onclick = () => guess(0);
 $('choice1').onclick = () => guess(1);
 $('pairBoth').onclick = () => { const p = pair || set().pairs[0]; say(p[0], 0.8, () => { timer = setTimeout(() => say(p[1], 0.8), 450); }); };
 $('drillBtn').onclick = drill;
+$('diag').ontoggle = () => { if ($('diag').open) $('diagText').textContent = deviceReport(); };
+$('diagCopy').onclick = async () => {
+  $('diagText').textContent = deviceReport();
+  try { await navigator.clipboard.writeText($('diagText').textContent); toast(t('reportCopied')); } catch (_) { toast(t('reportFail')); }
+};
 $('say0').onclick = () => sayPair(0);
 $('say1').onclick = () => sayPair(1);
 $('exportBtn').onclick = exportData;
@@ -875,6 +990,8 @@ let installEvent;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; $('installBtn').hidden = false; });
 $('installBtn').onclick = async () => { await installEvent.prompt(); $('installBtn').hidden = true; };
 addEventListener('hashchange', readHash);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopAll(); });
+for (const ms of [800, 2500]) setTimeout(() => { if (synth && !voices.length) loadVoices(); }, ms);
 if (synth) synth.addEventListener?.('voiceschanged', loadVoices);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 

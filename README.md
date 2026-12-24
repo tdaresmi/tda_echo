@@ -7,18 +7,23 @@
 - **Cümle cümle** veya **tüm metin** pratiği; kelime (tarayıcı desteklemiyorsa cümle) vurgulaması.
 - **Yankı modu:** her cümleden sonra tekrar etmen için bekler. İstersen tek cümleyi döngüye al.
 - **Söyle:** okuduğunu konuşma tanımayla karşılaştırır; kaçan kelimeleri işaretler ve Türkçe telaffuz ipucu verir.
-- **Diyalog:** kafe, havalimanı, otel, iş görüşmesi ve eczane sahneleri. Uygulama karşı rolü okur, sen kendi repliğini söylersin; istersen repliğini gizleyip Türkçesinden İngilizcesini kurarsın.
+- **Diyalog:** kafe, havalimanı, otel, iş görüşmesi, eczane, yol tarifi, alışveriş, telefonda randevu, tanışma ve işte sorun çözme sahneleri. Uygulama karşı rolü okur, sen kendi repliğini söylersin; istersen repliğini gizleyip Türkçesinden İngilizcesini kurarsın.
+- Metinler ve diyaloglar **A1, A2, B1** olarak ayrılmıştır (seviyeler yaklaşıktır).
 - **Bugünün çalışması:** dört kısa görevden oluşan günlük plan.
 - Kulak testinde **sen söyle:** tarayıcı kelimeyi mi, benzerini mi duydu gösterir.
 - **Dikte:** cümleyi dinle, yaz, kelime kelime kontrol et.
 - İlerleme ve metinler için yedek indirme / geri yükleme.
 - **Kaydet:** kendi sesini kaydedip örnekle art arda dinle.
-- **Kulak testi:** think/sink, vest/west, ship/sheep, bed/bad, bag/back gibi ses çiftleri.
-- **Kelimelerim:** kaçırdığın kelimeler toplanır; iki kez doğru söylenince listeden çıkar.
+- **Kulak testi:** think/sink, vest/west, ship/sheep, bed/bad, cup/cap, price/prize, bag/back gibi ses çiftleri.
+- **Kelimelerim:** kaçırdığın kelimeler toplanır ve aralıklı tekrarla (bugün, 1 gün sonra, 3 gün sonra) çalışılır.
 - Kendi metinlerini kaydetme, bağlantıyla paylaşma, Türkçe çeviri, kelime kartı (fonetik ve İngilizce tanım).
 - Günlük hedef, seri ve 7 günlük grafik.
 - Türkçe / İngilizce arayüz, açık / koyu tema, ana ekrana yüklenebilir (PWA).
 - Klavye: Boşluk (dinle), R (söyle), ← → (cümle).
+
+## Sorun bildirme
+
+İlerleme sekmesindeki **Bir şey çalışmıyor mu?** bölümü cihaz özelliklerini ve son hata adlarını gösterir; kopyalanıp issue'ya eklenebilir.
 
 ## Dosyalar
 
@@ -30,9 +35,10 @@
 | `sw.js` | Çevrimdışı önbellek |
 | `manifest.webmanifest`, `icon-*.png` | Ana ekrana yükleme |
 | `TDA_Logo.png` | Logo |
+| `dmsans.woff`, `OFL-DMSans.txt` | DM Sans yazı tipi (SIL Open Font License 1.1) |
 | `LICENSE` | Apache License 2.0 |
 
-Derleme adımı ve harici kütüphane yoktur.
+Derleme adımı ve harici kütüphane yoktur. Yazı tipi projeyle birlikte gelir; dışarıdan yüklenmez.
 
 ## Çalıştırma ve yayınlama
 

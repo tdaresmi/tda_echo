@@ -1,7 +1,7 @@
 'use strict';
 /* Dialogue practice: the app reads one role, you speak the other. */
 const DIALOGUES = [
-  { name: ['Kafede sipariş', 'Ordering at a café'], roles: [['Garson', 'Barista'], ['Müşteri', 'Customer']], lines: [
+  { name: ['Kafede sipariş', 'Ordering at a café'], level: 'A2', roles: [['Garson', 'Barista'], ['Müşteri', 'Customer']], lines: [
     [0, 'Hi there! What can I get for you?', 'Merhaba! Size ne verebilirim?'],
     [1, 'Could I have a small coffee with milk, please?', 'Küçük bir sütlü kahve alabilir miyim lütfen?'],
     [0, 'Sure. Anything to eat?', 'Tabii. Yiyecek bir şey ister misiniz?'],
@@ -10,7 +10,7 @@ const DIALOGUES = [
     [1, 'For here, please.', 'Burada, lütfen.'],
     [0, 'Great. Please pay over there.', 'Harika. Ödemeyi şurada yapabilirsiniz.'],
     [1, 'No problem. Thank you very much.', 'Sorun değil. Çok teşekkür ederim.']] },
-  { name: ['Havalimanında', 'At the airport'], roles: [['Görevli', 'Agent'], ['Yolcu', 'Passenger']], lines: [
+  { name: ['Havalimanında', 'At the airport'], level: 'A2', roles: [['Görevli', 'Agent'], ['Yolcu', 'Passenger']], lines: [
     [0, 'Good morning. May I see your passport, please?', 'Günaydın. Pasaportunuzu görebilir miyim lütfen?'],
     [1, 'Here is my passport and my ticket.', 'Pasaportum ve biletim burada.'],
     [0, 'Are you checking any bags today?', 'Bugün bagaj verecek misiniz?'],
@@ -19,14 +19,14 @@ const DIALOGUES = [
     [1, 'A window seat, if possible.', 'Mümkünse cam kenarı.'],
     [0, 'Here is your boarding pass. Have a nice flight.', 'Biniş kartınız burada. İyi uçuşlar.'],
     [1, 'Thank you. Where is the security check?', 'Teşekkürler. Güvenlik kontrolü nerede?']] },
-  { name: ['Otele giriş', 'Checking in at a hotel'], roles: [['Resepsiyonist', 'Receptionist'], ['Misafir', 'Guest']], lines: [
+  { name: ['Otele giriş', 'Checking in at a hotel'], level: 'A2', roles: [['Resepsiyonist', 'Receptionist'], ['Misafir', 'Guest']], lines: [
     [0, 'Welcome. Do you have a reservation?', 'Hoş geldiniz. Rezervasyonunuz var mı?'],
     [1, 'Yes, I booked a room for two nights.', 'Evet, iki gecelik bir oda ayırtmıştım.'],
     [0, 'Breakfast is served from seven to ten.', 'Kahvaltı yediden ona kadar.'],
     [1, 'Great. Is there free internet?', 'Harika. Ücretsiz internet var mı?'],
     [0, 'Yes, the password is on your key card.', 'Evet, şifre oda kartınızın üzerinde.'],
     [1, 'Perfect. Thank you for your help.', 'Mükemmel. Yardımınız için teşekkürler.']] },
-  { name: ['İş görüşmesi', 'Job interview'], roles: [['Görüşmeci', 'Interviewer'], ['Aday', 'Candidate']], lines: [
+  { name: ['İş görüşmesi', 'Job interview'], level: 'B1', roles: [['Görüşmeci', 'Interviewer'], ['Aday', 'Candidate']], lines: [
     [0, 'Please tell me a little about yourself.', 'Lütfen biraz kendinizden bahsedin.'],
     [1, 'I am a software developer and I enjoy building useful tools.', 'Yazılım geliştiriciyim ve faydalı araçlar yapmayı seviyorum.'],
     [0, 'What are your strengths?', 'Güçlü yönleriniz neler?'],
@@ -35,7 +35,7 @@ const DIALOGUES = [
     [1, 'I like your products and I want to help them grow.', 'Ürünlerinizi beğeniyorum ve büyümelerine katkı sağlamak istiyorum.'],
     [0, 'Do you have any questions for us?', 'Bize sormak istediğiniz bir şey var mı?'],
     [1, 'Yes. What does a normal day look like?', 'Evet. Sıradan bir gün nasıl geçiyor?']] },
-  { name: ['Eczanede', 'At the pharmacy'], roles: [['Eczacı', 'Pharmacist'], ['Müşteri', 'Customer']], lines: [
+  { name: ['Eczanede', 'At the pharmacy'], level: 'A2', roles: [['Eczacı', 'Pharmacist'], ['Müşteri', 'Customer']], lines: [
     [0, 'Hello. How can I help you?', 'Merhaba. Nasıl yardımcı olabilirim?'],
     [1, 'I have a headache and a sore throat.', 'Başım ve boğazım ağrıyor.'],
     [0, 'When did it start?', 'Ne zaman başladı?'],
@@ -43,7 +43,49 @@ const DIALOGUES = [
     [0, 'Are you allergic to any medicine?', 'Herhangi bir ilaca alerjiniz var mı?'],
     [1, 'No, I am not.', 'Hayır, yok.'],
     [0, 'Please see a doctor if it does not get better.', 'Geçmezse lütfen bir doktora görünün.'],
-    [1, 'I will. Thank you very much.', 'Görüneceğim. Çok teşekkür ederim.']] }
+    [1, 'I will. Thank you very much.', 'Görüneceğim. Çok teşekkür ederim.']] },
+  { name: ['Yol tarifi', 'Asking for directions'], level: 'A1', roles: [['Yoldan geçen', 'Passer-by'], ['Turist', 'Visitor']], lines: [
+    [1, 'Excuse me, is there a bank near here?', 'Affedersiniz, buralarda bir banka var mı?'],
+    [0, 'Yes, there is one next to the post office.', 'Evet, postanenin yanında bir tane var.'],
+    [1, 'How can I get there?', 'Oraya nasıl gidebilirim?'],
+    [0, 'Go straight and take the second street on the right.', 'Düz gidin ve sağdaki ikinci sokağa girin.'],
+    [1, 'Is it far from here?', 'Buradan uzak mı?'],
+    [0, 'No, it is about a five minute walk.', 'Hayır, yürüyerek beş dakika kadar.'],
+    [1, 'Thank you. Have a nice day.', 'Teşekkürler. İyi günler.']] },
+  { name: ['Kıyafet alışverişi', 'Shopping for clothes'], level: 'A2', roles: [['Satıcı', 'Shop assistant'], ['Müşteri', 'Customer']], lines: [
+    [0, 'Hello. Are you looking for anything special?', 'Merhaba. Özel bir şey mi arıyorsunuz?'],
+    [1, 'I am looking for a warm jacket.', 'Kalın bir mont arıyorum.'],
+    [0, 'What size do you wear?', 'Kaç beden giyiyorsunuz?'],
+    [1, 'Medium, I think. Can I try it on?', 'Sanırım orta beden. Deneyebilir miyim?'],
+    [0, 'Of course. The fitting room is over there.', 'Tabii. Deneme kabini şurada.'],
+    [1, 'It fits well. How much is it?', 'Tam oldu. Ne kadar?'],
+    [0, 'It is forty dollars today.', 'Bugün kırk dolar.'],
+    [1, 'Great, I will take it.', 'Harika, alıyorum.']] },
+  { name: ['Telefonda randevu', 'Booking by phone'], level: 'B1', roles: [['Görevli', 'Receptionist'], ['Arayan', 'Caller']], lines: [
+    [0, 'Good afternoon. How may I help you?', 'İyi günler. Nasıl yardımcı olabilirim?'],
+    [1, 'I would like to make an appointment.', 'Randevu almak istiyorum.'],
+    [0, 'Is Friday morning good for you?', 'Cuma sabahı size uygun mu?'],
+    [1, 'I am afraid I am busy then. What about the afternoon?', 'Maalesef o saatte doluyum. Öğleden sonra olur mu?'],
+    [0, 'We have a free time at three.', 'Saat üçte boşluğumuz var.'],
+    [1, 'Three is perfect for me.', 'Üç benim için çok uygun.'],
+    [0, 'Could you tell me your name, please?', 'Adınızı söyler misiniz lütfen?'],
+    [1, 'Sure. My name is Deniz.', 'Tabii. Adım Deniz.']] },
+  { name: ['Tanışma', 'Meeting someone'], level: 'A1', roles: [['Ali', 'Ali'], ['Sen', 'You']], lines: [
+    [0, 'Hello! My name is Ali. What is your name?', 'Merhaba! Benim adım Ali. Senin adın ne?'],
+    [1, 'Hi Ali. My name is Ece.', 'Merhaba Ali. Benim adım Ece.'],
+    [0, 'Where are you from?', 'Nerelisin?'],
+    [1, 'I am from Turkey.', 'Türkiyeliyim.'],
+    [0, 'What do you do?', 'Ne iş yapıyorsun?'],
+    [1, 'I am a student.', 'Öğrenciyim.'],
+    [0, 'Nice to meet you.', 'Tanıştığımıza memnun oldum.'],
+    [1, 'Nice to meet you too.', 'Ben de memnun oldum.']] },
+  { name: ['İşte bir sorun', 'A problem at work'], level: 'B1', roles: [['Ekip arkadaşı', 'Colleague'], ['Sen', 'You']], lines: [
+    [0, 'Do you have a minute? The new page is not loading.', 'Bir dakikan var mı? Yeni sayfa açılmıyor.'],
+    [1, 'Sure. When did you first notice it?', 'Tabii. İlk ne zaman fark ettin?'],
+    [0, 'About an hour ago, right after the update.', 'Yaklaşık bir saat önce, güncellemeden hemen sonra.'],
+    [1, 'In that case, we should undo the update first.', 'O halde önce güncellemeyi geri almalıyız.'],
+    [0, 'Good idea. Should I tell the rest of the team?', 'İyi fikir. Ekibin geri kalanına haber vereyim mi?'],
+    [1, 'Yes, please. I will look for the cause in the meantime.', 'Evet, lütfen. Bu sırada ben de nedenini araştıracağım.']] }
 ];
 Object.assign(L, {
   dlgPick: ['Senaryo', 'Scene'], dlgRole: ['Senin rolün', 'Your role'], dlgHide: ['Repliğimi gizle: Türkçesinden İngilizcesini söyleyeyim', 'Hide my line: I say it in English from the Turkish'],
@@ -65,7 +107,7 @@ function pauseDialogue() {
 function dlgSpeak(text, partner, then) {
   const id = dlgToken;
   if (!synth) { if (then) setTimeout(() => id === dlgToken && then(), 1500); return; }
-  synth.cancel();
+  hush();
   utterance = makeUtterance(text);
   if (partner) {
     const other = voices.find(v => v !== pickVoice() && /^en[-_](US|GB)/i.test(v.lang));
@@ -101,9 +143,9 @@ function runLine() {
 function advance() { dlgToken++; dlg.line++; runLine(); }
 function resumeDialogue() { dlgPaused = false; dlgToken++; runLine(); }
 function sayLine() {
-  if (recognizer) return recognizer.stop();
+  if (recognizer) return recognizer.halt();
   dlgToken++;
-  if (synth) synth.cancel();
+  hush();
   const id = dlgToken, index = dlg.line, raws = dlg.scene.lines[index][1].split(/\s+/);
   const started = recognise(raws, msg => { dlgNote = msg; const n = $('dlgNote'); if (n) n.textContent = msg; }, heard => {
     if (id !== dlgToken) return;
@@ -160,14 +202,13 @@ function renderDialogue() {
     buttons.push(button(SR ? 'dlgSkip' : 'dlgSaid', () => { abortCheck(); advance(); }, !SR));
     actions.append(note, ...buttons);
   } else {
-    actions.append(note, button('dlgSkip', () => { if (synth) synth.cancel(); advance(); }));
+    actions.append(note, button('dlgSkip', () => { hush(); advance(); }));
   }
-  const last = chat.lastElementChild;
-  if (last && !$('v-dialog').hidden) last.scrollIntoView({ block: 'nearest' });
+  if (!$('v-dialog').hidden) actions.scrollIntoView({ block: 'nearest' });
 }
 function fillDialogueMenus() {
   const scene = $('dlgScene').value || 0, role = $('dlgRole').value || 1;
-  $('dlgScene').replaceChildren(...DIALOGUES.map((d, i) => new Option(pick(d.name), i)));
+  $('dlgScene').replaceChildren(...DIALOGUES.map((d, i) => new Option(`${pick(d.name)} (${d.level})`, i)));
   $('dlgScene').value = scene;
   $('dlgRole').replaceChildren(...DIALOGUES[scene].roles.map((r, i) => new Option(pick(r), i)));
   $('dlgRole').value = role;
